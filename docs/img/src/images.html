@@ -67,5 +67,6 @@ formats:()=>grid(L("Which format should I pick?","¿Qué formato elijo?"),4,[
  ["PNG",L("Logos and drawings","Logos e ilustraciones"),L("Sharp edges and text. Files are usually larger.","Bordes y texto nítidos. Los archivos suelen pesar más."),L("Transparency: yes","Transparencia: sí")]].map(f=>`<div class="card${f[4]?" hot":""}"><div class="big">${f[0]}</div><h3>${f[1]}</h3><p>${f[2]}</p><ul><li>${f[3]}</li></ul></div>`))
 };
 document.documentElement.lang=es?"es":"en";
-m.innerHTML=scenes[q.get("scene")||"cover"]();
+const pick=Object.entries(scenes).find(([name])=>name===q.get("scene"))||Object.entries(scenes)[0];
+m.innerHTML=pick[1]();
 </script></body></html>
