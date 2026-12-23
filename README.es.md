@@ -1,94 +1,72 @@
-<!-- Language switch -->
-[English](./README.md) · **Español**
+![Croma: comprime imágenes en lote en tu propia computadora](docs/img/cover.es.png)
+
+<p align="center"><a href="README.md">English</a> · <b>Español</b></p>
 
 <p align="center">
-  <img src="./.github/banner.png" alt="Croma by Aurora33" width="640">
+  <a href="https://railway.com/deploy/cromaaurora33live"><img src="https://railway.com/button.svg" alt="Desplegar en Railway" height="36"></a>
+  <a href="https://ko-fi.com/aurora33"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Apóyanos en Ko-fi" height="36"></a>
 </p>
 
-<h1 align="center">Croma</h1>
+# Croma
 
-<p align="center">
-  Compresor de imágenes gratis y sin registro. Comprime, redimensiona y convierte imágenes en lote — desde tu navegador.
-</p>
+Comprime, redimensiona y convierte muchas imágenes a la vez, desde tu navegador. Sin cuenta y sin base de datos. Úsalo en tu computadora o en tu propio servidor.
 
-<p align="center">
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/licencia-PolyForm%20Noncommercial-blue" alt="Licencia: PolyForm Noncommercial"></a>
-  <img src="https://img.shields.io/badge/Next.js-16-black" alt="Next.js 16">
-  <img src="https://img.shields.io/badge/sin%20base%20de%20datos-✔-green" alt="Sin base de datos">
-</p>
+![Cómo funciona: suelta, elige, comprime y descarga](docs/img/how-it-works.es.png)
 
----
+## Instálalo con un prompt
 
-## ¿Qué es Croma?
+Pega esto en un agente de IA que pueda ejecutar comandos en tu computadora (Claude Code, Codex, Gemini CLI…):
 
-Croma es un compresor de imágenes en lote hecho por [Aurora33](https://aurora33.org). Suelta tus imágenes, elige formato y calidad, y descárgalas optimizadas — sin cuenta, sin base de datos, sin almacenar nada. Los archivos subidos se procesan temporalmente y se eliminan automáticamente después de una hora.
+```text
+Instala Croma en mi computadora siguiendo paso a paso https://github.com/aurora33labs/tool-croma-oss/blob/main/INSTALL.md. Dime qué hace cada comando antes de ejecutarlo y, al terminar, abre la app y explícame cómo iniciarla la próxima vez. Háblame en español.
+```
 
-## Características
+## Instálalo a mano
 
-- 📦 **Procesamiento en lote** — comprime muchas imágenes a la vez
-- 🔄 **Conversión de formato** — WebP, JPEG, PNG, AVIF
-- 🎚️ **Control de calidad** — nivel de compresión ajustable
-- 📐 **Redimensionado** — ancho/alto opcional manteniendo proporción
-- 🖱️ **Arrastrar y soltar**
-- 🌍 **Bilingüe** — español e inglés (`/es`, `/en`)
-- 🔒 **Sin registro, sin base de datos** — tus imágenes nunca se almacenan
-- ⚡ **Impulsado por [Sharp](https://sharp.pixelplumbing.com/)** (nativo, rápido)
-
-## Inicio rápido (local)
-
-Requiere **Node.js ≥ 20.9** (ver `.nvmrc`). Sin base de datos, sin configuración obligatoria — simplemente corre.
+Necesitas [Node.js](https://nodejs.org) 20.9 o posterior.
 
 ```bash
 git clone https://github.com/aurora33labs/tool-croma-oss.git
 cd tool-croma-oss
 npm install
-npm run dev
-```
-
-Abre **http://localhost:3000** — y listo. ✨
-
-### Build de producción
-
-```bash
 npm run build
 npm start
 ```
 
-## Desplegar en Railway (1 clic)
+Abre <http://localhost:3000>. Si prefieres tenerlo en internet, usa el botón **Deploy on Railway** de arriba: no pide ninguna variable.
 
-Levanta tu propia instancia personal en segundos:
+## Qué hace
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/cromaaurora33live)
+- Convierte a **WebP, JPEG, PNG y AVIF**.
+- Te deja elegir calidad, ancho y alto para todo el lote.
+- Descarga las imágenes una por una o todas juntas.
+- Funciona en español e inglés.
+- Borra los archivos temporales automáticamente, después de una hora por defecto.
 
-Sin base de datos ni variables obligatorias — Railway detecta Next.js automáticamente (vía `railway.json` → Railpack) y lo sirve con health check en `/api/health`.
+![Qué formato elegir: WebP, AVIF, JPEG o PNG](docs/img/formats.es.png)
 
-## Configuración opcional
+> **¿A dónde van mis imágenes?** A la copia de Croma que estés usando. Si corre en tu computadora, no salen de ella. Si corre en un servidor, se suben ahí y se borran al cumplirse el tiempo configurado.
 
-Todo funciona sin tocar nada. Para ajustar límites, define estas variables (todas opcionales):
+## Configuración
 
-| Variable | Default | Descripción |
+Todo es opcional. Crea un archivo `.env.local` para cambiarlo:
+
+| Variable | Valor inicial | Qué hace |
 |---|---|---|
-| `NEXT_PUBLIC_MAX_FILES` | `100` | Máx. imágenes por lote — **build‑time** |
-| `NEXT_PUBLIC_MAX_FILE_MB` | `100` | Tamaño máx. por imagen, en MB — **build‑time** |
-| `CLEANUP_INTERVAL` | `15` | Intervalo de limpieza (minutos) |
-| `FILE_TTL` | `3600` | Vida del archivo antes de borrarse (segundos) |
+| `NEXT_PUBLIC_MAX_FILES` | `30` | Imágenes por lote |
+| `NEXT_PUBLIC_MAX_FILE_MB` | `50` | Tamaño máximo de cada imagen, en MB |
+| `NEXT_PUBLIC_HOST` | — | `server` baja los límites para un servidor pequeño (10 imágenes de 20 MB) |
+| `FILE_TTL` | `3600` | Segundos antes de borrar un archivo |
+| `CLEANUP_INTERVAL` | `15` | Minutos entre limpiezas |
 
-> Las `NEXT_PUBLIC_*` se incrustan en build — defínelas **antes** de compilar para que apliquen.
+Vuelve a ejecutar `npm run build` después de cambiar una variable `NEXT_PUBLIC_`. La lista completa, con opciones de cola y seguridad, está en [`.env.example`](.env.example).
 
-## Stack técnico
+Las páginas de Términos y Privacidad describen el servicio de Aurora33, por eso están ocultas. Si publicas Croma, usa las tuyas.
 
-Next.js 16 (App Router) · React 19 · Sharp · TailwindCSS · i18n propio ligero.
+## Apoya el proyecto
 
-## Nota para self‑hosting
-
-Las páginas de **Términos** y **Privacidad** incluidas están escritas para Aurora33, así que están **ocultas por defecto** (`/terms` y `/privacy` dan 404 y los enlaces del footer no aparecen). Pon `NEXT_PUBLIC_LEGAL=on` solo si realmente operas bajo esos documentos. Tú eres responsable de tu propio cumplimiento legal.
+Si Croma te sirve, [invítanos un café en Ko-fi](https://ko-fi.com/aurora33). ¿Necesitas algo a la medida? [Escríbenos](https://aurora33.org/contacto).
 
 ## Licencia
 
-Croma es **gratis para uso personal y no comercial**. Puedes usarlo, modificarlo y compartirlo — pero **no puedes usarlo comercialmente ni venderlo**. Debe mantenerse gratis. Ver [`LICENSE`](./LICENSE) (PolyForm Noncommercial 1.0.0).
-
----
-
-<p align="center">
-  Hecho por <a href="https://aurora33.org">Aurora33</a> · <a href="https://aurora33.org/contacto">¿Necesitas una solución a medida? Hablemos</a>
-</p>
+[PolyForm Noncommercial 1.0.0](LICENSE) © [Aurora33](https://aurora33.org). Puedes usar, modificar y compartir Croma gratis para fines personales y no comerciales. No se permite el uso comercial.
