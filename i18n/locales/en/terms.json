@@ -1,6 +1,6 @@
 {
   "heading": "Terms of Service",
-  "lastUpdated": "Last updated: June 25, 2026",
+  "lastUpdated": "Last updated: December 22, 2026",
   "back": "\u2190 Back to Croma",
   "sections": {
     "s1": {
@@ -34,7 +34,7 @@
     },
     "s6": {
       "title": "6. Intellectual Property",
-      "body": "All elements of the Service \u2014 including its design, source code, branding, and content \u2014 are the exclusive property of Aurora33 and are protected by applicable intellectual property laws. You may not copy, reproduce, or distribute any part of the Service without prior written consent."
+      "body": "Croma's source code is open source under the GNU Affero General Public License v3.0 (AGPL-3.0): you may use, copy, modify and distribute it under the terms of that license. The Aurora33 and Croma names, logos and branding are the property of Aurora33 and are not covered by that license. Nothing in these Terms limits the rights the AGPL-3.0 gives you over the source code."
     },
     "s7": {
       "title": "7. Disclaimers and Limitation of Liability",

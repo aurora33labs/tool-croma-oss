@@ -69,4 +69,4 @@ Si Croma te sirve, [invítanos un café en Ko-fi](https://ko-fi.com/aurora33). �
 
 ## Licencia
 
-[PolyForm Noncommercial 1.0.0](LICENSE) © [Aurora33](https://aurora33.org). Puedes usar, modificar y compartir Croma gratis para fines personales y no comerciales. No se permite el uso comercial.
+[GNU AGPL-3.0](LICENSE) © [Aurora33](https://aurora33.org). Puedes usar, estudiar, modificar y compartir Croma gratis, también con fines comerciales. Si distribuyes una versión modificada **o la ofreces a otros a través de una red**, debes compartir su código fuente completo bajo la misma licencia.
